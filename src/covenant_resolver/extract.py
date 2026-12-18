@@ -6,10 +6,12 @@ from .dataset import COVENANT
 from .schemas import CovenantRecord, Document
 
 LIMIT_PATTERN = re.compile(
-    r"maximum total net debt to EBITDA ratio (?:is|was|of) ([0-9]+\.[0-9]+)x", re.IGNORECASE
+    r"maximum total net debt to EBITDA ratio (?:is|was|of) ([0-9]+(?:\.[0-9]+)?)\s*x\b",
+    re.IGNORECASE,
 )
 ACTUAL_PATTERN = re.compile(
-    r"reported total net debt to EBITDA ratio (?:is|was) ([0-9]+\.[0-9]+)x", re.IGNORECASE
+    r"reported total net debt to EBITDA ratio (?:is|was) ([0-9]+(?:\.[0-9]+)?)\s*x\b",
+    re.IGNORECASE,
 )
 DEFINITION_PATTERN = re.compile(r"definition (DEF_[A-Z]+)")
 PERIOD_PATTERN = re.compile(r"period ending ([0-9]{4}-[0-9]{2}-[0-9]{2})")

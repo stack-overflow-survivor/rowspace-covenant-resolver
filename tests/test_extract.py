@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from covenant_resolver.dataset import build_dataset
 from covenant_resolver.extract import extract_all, extract_records
+from covenant_resolver.schemas import Document
 
 
 class ExtractTests(unittest.TestCase):
@@ -24,6 +25,20 @@ class ExtractTests(unittest.TestCase):
         )
         fields = sorted(record.field_type for record in extract_records(cert))
         self.assertEqual(fields, ["actual", "limit"])
+
+    def test_integer_and_short_decimal_ratios_extract(self):
+        for written, expected in [("5x", 5.0), ("4.5x", 4.5), ("4.750x", 4.75)]:
+            document = Document(
+                source_id="doc_ratio", borrower_id="borrower_01",
+                borrower_name="Northwind Software", source_type="amendment",
+                document_date="2025-01-10", title="Amendment",
+                text=(
+                    "The maximum total net debt to EBITDA ratio is "
+                    f"{written} effective 2025-01-15 under definition DEF_STD."
+                ),
+            )
+            records = extract_records(document)
+            self.assertEqual([record.value for record in records], [expected])
 
     def test_record_count(self):
         self.assertEqual(len(extract_all(self.dataset.documents)), 192)
