@@ -15,6 +15,16 @@ Credit teams read the same covenant limit in an agreement, an amendment, a compl
 * **Edge cases planted**: Future dated amendment, stale deck value, unapproved waiver email, alternate EBITDA definition, prior quarter certificate, tied compliance certificates, unsupported covenant
 * **Success measure**: Correct accepted value, correct governing source, exact citation span, rejected candidates with reasons, and abstention when evidence cannot support an answer
 
+## Visual Demo
+
+![Animated workflow from conflicting credit documents to a cited headroom answer](docs/demo.gif)
+
+| View | What Happens |
+| --- | --- |
+| Current problem | One covenant question can return several values from agreements, amendments, decks, emails, and certificates |
+| What I built | Retrieval finds evidence, authority rules reject stale and future terms, code computes headroom, and citation checks verify every number |
+| Result | Synthetic fixture conflict accuracy moved from 25.0 percent for retrieval only baselines to 100.0 percent for the full system |
+
 ## System Architecture
 
 ```text
