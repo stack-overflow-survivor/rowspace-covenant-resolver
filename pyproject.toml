@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-covenant-resolver"
+version = "0.1.0"
+description = "Resolves conflicting covenant terms across credit documents with cited evidence and measured abstention in Python"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+covenant-resolver = "covenant_resolver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
