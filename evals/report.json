@@ -1,0 +1,57 @@
+{
+  "dataset": {
+    "borrowers": 24,
+    "documents": 156,
+    "extracted_records": 192,
+    "chunks": 984,
+    "questions": 96,
+    "answered_questions": 72,
+    "abstention_questions": 24
+  },
+  "variants": {
+    "vector_only": {
+      "conflict_resolution_accuracy": 0.25,
+      "answered_correct": 18,
+      "answered_total": 72,
+      "citation_source_precision": 0.125,
+      "abstention_recall": 0.7917,
+      "false_answer_rate_on_unsupported": 0.2083,
+      "latency_p50_ms": 5.266,
+      "latency_p95_ms": 9.849,
+      "latency_mean_ms": 5.916
+    },
+    "bm25_only": {
+      "conflict_resolution_accuracy": 0.25,
+      "answered_correct": 18,
+      "answered_total": 72,
+      "citation_source_precision": 0.0,
+      "abstention_recall": 0.9583,
+      "false_answer_rate_on_unsupported": 0.0417,
+      "latency_p50_ms": 5.129,
+      "latency_p95_ms": 9.127,
+      "latency_mean_ms": 5.585
+    },
+    "hybrid_no_resolver": {
+      "conflict_resolution_accuracy": 0.25,
+      "answered_correct": 18,
+      "answered_total": 72,
+      "citation_source_precision": 0.125,
+      "abstention_recall": 0.9583,
+      "false_answer_rate_on_unsupported": 0.0417,
+      "latency_p50_ms": 5.574,
+      "latency_p95_ms": 10.065,
+      "latency_mean_ms": 6.13
+    },
+    "full_system": {
+      "conflict_resolution_accuracy": 1.0,
+      "answered_correct": 72,
+      "answered_total": 72,
+      "citation_source_precision": 1.0,
+      "abstention_recall": 1.0,
+      "false_answer_rate_on_unsupported": 0.0,
+      "latency_p50_ms": 5.311,
+      "latency_p95_ms": 6.03,
+      "latency_mean_ms": 5.216
+    }
+  }
+}
