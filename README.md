@@ -1,8 +1,19 @@
-# Covenant Conflict Resolver
+# Rowspace Covenant Resolver
 
 Resolves conflicting covenant terms across credit documents and returns cited values, rejected candidates, and measured abstention.
 
-Status: Working prototype. Stack: Python, SQLite, FastAPI optional.
+**Status:** Working prototype | **Stack:** Python, SQLite, FastAPI optional | **Run:** `PYTHONPATH=src python3 -m covenant_resolver.cli "What is covenant headroom for Northwind Software for period ending 2026-03-31?"`
+
+[Problem](#problem-and-use-case) · [Architecture](#system-architecture) · [Capabilities](#core-capabilities) · [Quickstart](#quickstart) · [Benchmarks](#benchmarks-and-evaluation) · [Limits](#limits-and-next-steps)
+
+## Problem And Use Case
+
+Credit teams read the same covenant limit in an agreement, an amendment, a compliance certificate, a borrower deck, and a lender email. Each source can carry a different value, date, period, or definition. A retrieval system that returns the top ranked chunk can therefore return a confident wrong number.
+
+* **Primary user**: Investment and credit teams monitoring covenant headroom across a portfolio
+* **Decision supported**: Whether the current limit and reported actual value support a headroom answer, or whether evidence conflicts require human review
+* **Edge cases planted**: Future dated amendment, stale deck value, unapproved waiver email, alternate EBITDA definition, prior quarter certificate, tied compliance certificates, unsupported covenant
+* **Success measure**: Correct accepted value, correct governing source, exact citation span, rejected candidates with reasons, and abstention when evidence cannot support an answer
 
 ## System Architecture
 
@@ -50,6 +61,15 @@ Retrieval finds candidate evidence. Deterministic rules decide trust. A calculat
 * **Hybrid retrieval**: BM25 and TF IDF cosine rankings fuse through reciprocal rank fusion, with borrower filtering applied in baseline comparisons.
 * **Offline benchmark**: The full suite runs with the Python standard library, a fixed seed, and no API key.
 
+## Failure Modes And Guardrails
+
+* **Stale source wins ranking**: Short decks and emails can outrank governing documents, so authority rules decide trust after retrieval
+* **Future term treated as current**: Effective date filters remove amendments that govern later periods
+* **Definition drift**: Alternate EBITDA definitions get rejected before scoring, even when the value looks better
+* **Period mixing**: Actual values must match the requested period end exactly
+* **Silent conflict hiding**: Rejected values stay in every response with a reason, so an analyst can audit the decision
+* **Model arithmetic risk**: Headroom math runs in code from resolved values, never in a model response
+
 ## Tech Stack
 
 | Layer | Choice | Reason |
@@ -70,8 +90,8 @@ Python 3.11 or later. No API key and no network access are required for the core
 ### Local Setup
 
 ```bash
-git clone https://github.com/stack-overflow-survivor/credit-covenant-resolver.git
-cd credit-covenant-resolver
+git clone https://github.com/stack-overflow-survivor/rowspace-covenant-resolver.git
+cd rowspace-covenant-resolver
 python3 data/generate_fixtures.py
 PYTHONPATH=src python3 -m unittest discover -s tests
 python3 evals/run_benchmark.py
@@ -138,3 +158,15 @@ credit_covenant_resolver/
     sample_response.json
   tests/
 ```
+
+## Limits And Next Steps
+
+* **Synthetic evidence**: Documents use regular phrasing and planted conflicts, so scores prove resolver logic rather than accuracy on real credit files
+* **Pattern extraction**: Scanned agreements, tables, footnotes, and negotiated definitions need layout aware extraction before production use
+* **Hand set authority**: Authority weights encode a clear policy for this fixture and should be reviewed with credit analysts before wider use
+* **Next step one**: Add layout aware PDF parsing with table cell citations and section path tracking
+* **Next step two**: Learn authority adjustments from analyst corrections while keeping hard filters and abstention rules in code
+
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
+
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
