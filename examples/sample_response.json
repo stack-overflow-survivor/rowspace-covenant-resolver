@@ -1,0 +1,180 @@
+{
+  "status": "answered",
+  "ask": "headroom",
+  "borrower_id": "borrower_01",
+  "value": 10.53,
+  "unit": "percent",
+  "limit": 4.75,
+  "actual": 4.25,
+  "breach_distance": 0.5,
+  "confidence": 0.99,
+  "reason": "Headroom computed in code from resolved limit and actual values.",
+  "citations": [
+    {
+      "source_id": "borrower_01_amendment_2025",
+      "source_type": "amendment",
+      "page_number": 1,
+      "span_start": 72,
+      "span_end": 170,
+      "span_text": "The maximum total net debt to EBITDA ratio is 4.75x effective 2025-01-15 under definition DEF_STD."
+    },
+    {
+      "source_id": "borrower_01_certificate_2026q1",
+      "source_type": "compliance_certificate",
+      "page_number": 1,
+      "span_start": 70,
+      "span_end": 178,
+      "span_text": "The reported total net debt to EBITDA ratio was 4.25x for period ending 2026-03-31 under definition DEF_STD."
+    }
+  ],
+  "rejected": [
+    {
+      "value": 5.25,
+      "unit": "x",
+      "source_id": "borrower_01_agreement",
+      "source_type": "credit_agreement",
+      "effective_date": "2023-01-15",
+      "period_end": null,
+      "definition_id": "DEF_STD",
+      "reason": "Superseded by a later effective amendment.",
+      "score": null
+    },
+    {
+      "value": 4.25,
+      "unit": "x",
+      "source_id": "borrower_01_amendment_2027",
+      "source_type": "amendment",
+      "effective_date": "2027-01-15",
+      "period_end": null,
+      "definition_id": "DEF_STD",
+      "reason": "Not yet effective on the query date.",
+      "score": null
+    },
+    {
+      "value": 5.25,
+      "unit": "x",
+      "source_id": "borrower_01_certificate_2026q1",
+      "source_type": "compliance_certificate",
+      "effective_date": "2023-01-15",
+      "period_end": null,
+      "definition_id": "DEF_STD",
+      "reason": "Lower field aware authority than the accepted source.",
+      "score": 57.51246575342466
+    },
+    {
+      "value": 5.5,
+      "unit": "x",
+      "source_id": "borrower_01_email_waiver",
+      "source_type": "lender_email",
+      "effective_date": "2026-02-10",
+      "period_end": null,
+      "definition_id": "DEF_STD",
+      "reason": "Lower field aware authority than the accepted source.",
+      "score": 50.46643835616438
+    },
+    {
+      "value": 5.25,
+      "unit": "x",
+      "source_id": "borrower_01_deck_2026q1",
+      "source_type": "borrower_deck",
+      "effective_date": "2023-01-15",
+      "period_end": null,
+      "definition_id": "DEF_STD",
+      "reason": "Lower field aware authority than the accepted source.",
+      "score": 32.42246575342466
+    },
+    {
+      "value": 4.5,
+      "unit": "x",
+      "source_id": "borrower_01_certificate_2025q4",
+      "source_type": "compliance_certificate",
+      "effective_date": "2026-01-20",
+      "period_end": "2025-12-31",
+      "definition_id": "DEF_STD",
+      "reason": "Period mismatch. Record covers 2025-12-31.",
+      "score": null
+    },
+    {
+      "value": 3.6,
+      "unit": "x",
+      "source_id": "borrower_01_memo_alt_definition",
+      "source_type": "internal_memo",
+      "effective_date": "2026-04-22",
+      "period_end": "2026-03-31",
+      "definition_id": "DEF_ALT",
+      "reason": "Definition mismatch. Record uses DEF_ALT.",
+      "score": null
+    },
+    {
+      "value": 4.6,
+      "unit": "x",
+      "source_id": "borrower_01_deck_2026q1",
+      "source_type": "borrower_deck",
+      "effective_date": "2026-04-25",
+      "period_end": "2026-03-31",
+      "definition_id": "DEF_STD",
+      "reason": "Lower field aware authority than the accepted source.",
+      "score": 45.699178082191786
+    }
+  ],
+  "verification": {
+    "supported": true,
+    "checks": {
+      "same_borrower": true,
+      "same_covenant": true,
+      "same_definition": true,
+      "limit_span_contains_value": true,
+      "actual_span_contains_value": true
+    }
+  },
+  "evidence": [
+    {
+      "source_id": "borrower_01_deck_2026q1",
+      "source_type": "borrower_deck",
+      "score": 0.032787,
+      "span_start": 182,
+      "span_end": 305,
+      "text": "Northwind Software reported total net debt to EBITDA ratio was 4.60x for period ending 2026-03-31 under definition DEF_STD."
+    },
+    {
+      "source_id": "borrower_01_certificate_2026q1",
+      "source_type": "compliance_certificate",
+      "score": 0.030214,
+      "span_start": 70,
+      "span_end": 178,
+      "text": "The reported total net debt to EBITDA ratio was 4.25x for period ending 2026-03-31 under definition DEF_STD."
+    },
+    {
+      "source_id": "borrower_05_certificate_2026q1",
+      "source_type": "compliance_certificate",
+      "score": 0.027984,
+      "span_start": 73,
+      "span_end": 181,
+      "text": "The reported total net debt to EBITDA ratio was 4.00x for period ending 2026-03-31 under definition DEF_STD."
+    },
+    {
+      "source_id": "borrower_10_certificate_2026q1",
+      "source_type": "compliance_certificate",
+      "score": 0.025833,
+      "span_start": 75,
+      "span_end": 183,
+      "text": "The reported total net debt to EBITDA ratio was 3.75x for period ending 2026-03-31 under definition DEF_STD."
+    },
+    {
+      "source_id": "borrower_01_agreement",
+      "source_type": "credit_agreement",
+      "score": 0.016129,
+      "span_start": 0,
+      "span_end": 29,
+      "text": "Borrower: Northwind Software."
+    }
+  ],
+  "tool_trace": [
+    "search_documents",
+    "resolve_field:limit",
+    "resolve_field:actual",
+    "calculate_headroom",
+    "verify_headroom"
+  ],
+  "latency_ms": 3.93
+}
