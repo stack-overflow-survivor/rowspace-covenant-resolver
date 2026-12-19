@@ -26,6 +26,29 @@ class RetrieveTests(unittest.TestCase):
         self.assertEqual(counts["documents"], len(self.agent.dataset.documents))
         self.assertEqual(counts["records"], len(self.agent.records))
 
+    def test_answer_text_keeps_period_and_as_of_dates_apart(self):
+        result = self.agent.answer_text(
+            "What is covenant headroom for Northwind Software "
+            "for period ending 2026-03-31 as of 2026-06-30?"
+        )
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["unit"], "percent")
+        actual = self.agent.answer_text(
+            "What was the reported actual ratio for Northwind Software "
+            "for period ending 2026-03-31 as of 2026-06-30?"
+        )
+        self.assertEqual(actual["status"], "answered")
+
+    def test_answer_text_uses_as_of_date_for_limit(self):
+        result = self.agent.answer_text(
+            "What was the covenant limit for Northwind Software as of 2024-06-30?"
+        )
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["value"], 5.25)
+        self.assertEqual(
+            result["citation"]["source_id"], "borrower_01_agreement"
+        )
+
     def test_answer_text_routes_headroom(self):
         result = self.agent.answer_text(
             "What is covenant headroom for Northwind Software for period ending 2026-03-31?"

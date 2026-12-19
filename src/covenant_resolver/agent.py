@@ -12,6 +12,8 @@ from .retrieve import HybridIndex
 from .verify import verify_claim, verify_headroom
 
 DATE_PATTERN = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2})")
+PERIOD_END_PATTERN = re.compile(r"period ending ([0-9]{4}-[0-9]{2}-[0-9]{2})", re.IGNORECASE)
+AS_OF_PATTERN = re.compile(r"as of ([0-9]{4}-[0-9]{2}-[0-9]{2})", re.IGNORECASE)
 
 
 class CovenantAgent:
@@ -165,7 +167,6 @@ class CovenantAgent:
                 "tool_trace": [],
                 "latency_ms": 0.0,
             }
-        dates = DATE_PATTERN.findall(text)
         if "headroom" in lowered:
             ask = "headroom"
         elif "reported" in lowered or "actual" in lowered:
@@ -173,7 +174,23 @@ class CovenantAgent:
         else:
             ask = "limit"
         covenant_type = "interest_coverage" if "interest coverage" in lowered else COVENANT
-        period_end = dates[-1] if ask in ("actual", "headroom") and dates else "2026-03-31"
+        # A question can carry both dates. The period end selects the
+        # certificate and the as of date selects the governing amendment,
+        # so the two must never be read as one another.
+        period_match = PERIOD_END_PATTERN.search(text)
+        as_of_match = AS_OF_PATTERN.search(text)
+        if as_of_match:
+            query_date = as_of_match.group(1)
+        if period_match:
+            period_end = period_match.group(1)
+        elif ask in ("actual", "headroom"):
+            other_dates = [
+                value for value in DATE_PATTERN.findall(text)
+                if not as_of_match or value != as_of_match.group(1)
+            ]
+            period_end = other_dates[-1] if other_dates else "2026-03-31"
+        else:
+            period_end = "2026-03-31"
         return self.answer({
             "borrower_id": borrower["borrower_id"],
             "ask": ask,
